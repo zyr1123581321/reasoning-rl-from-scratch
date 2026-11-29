@@ -150,6 +150,7 @@ def main():
     parser.add_argument("--output-dir", default="checkpoints/sft")
 
     args = parser.parse_args()
+    print(f"Args: {vars(args)}")
 
     # 1. Load the model and tokenizer
     model = AutoModelForCausalLM.from_pretrained(

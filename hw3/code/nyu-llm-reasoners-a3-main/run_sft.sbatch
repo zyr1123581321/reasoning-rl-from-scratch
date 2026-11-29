@@ -1,14 +1,18 @@
 #!/bin/bash
-#SBATCH --job-name=sft-experiment
-#SBATCH --partition=gpu4_short
+#SBATCH --job-name=sft-N${N}-lr${LR_VAL}
+#SBATCH --partition=a100_dev
 #SBATCH --nodes=1
 #SBATCH --ntasks-per-node=1
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=64GB
-#SBATCH --gres=gpu:v100:2
+#SBATCH --gres=gpu:gpu:a100:2
 #SBATCH --time=04:00:00
-#SBATCH --output=logs/sft_%j.out
+#SBATCH --output=logs/sft_N${N}_lr${LR_VAL}_%j.out
 #SBATCH --error=logs/sft_%j.err
+
+import os
+os.environ["WANDB_API_KEY"] = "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"
+os.environ["WANDB_BASE_URL"] = "https://forge.coreweave.com"
 
 # Create logs directory if it doesn't exist
 mkdir -p logs
