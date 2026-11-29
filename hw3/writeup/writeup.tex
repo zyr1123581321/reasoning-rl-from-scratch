@@ -5,9 +5,8 @@
 \usepackage{hyperref}
 \usepackage{enumitem}
 \usepackage{booktabs}
-\usepackage{listings}
 \usepackage{xcolor}
-
+\usepackage{listings}
 \lstset{
   basicstyle=\ttfamily\small,
   breaklines=true,
@@ -45,31 +44,119 @@ Observing at least 10 cases where format reward is 0, do you think the issue is 
 
 % Category counts
 \begin{itemize}
-  \item Category 1 (format=1, answer=1): \textbf{TODO}
-  \item Category 2 (format=1, answer=0): \textbf{TODO}
-  \item Category 3 (format=0, answer=0): \textbf{TODO}
+  \item Category 1 (format=1, answer=1): \textbf{305 out of 500}
+  \item Category 2 (format=1, answer=0): \textbf{162 out of 500}
+  \item Category 3 (format=0, answer=0): \textbf{33 out of 500}
 \end{itemize}
 
 % Examples of format reward = 0
 \textbf{Format reward = 0 examples and analysis:}
 
 \begin{lstlisting}
-% Paste example outputs here
-TODO
+=== FORMAT = 0 (33 total, showing 10) ===
+=== index=9 | GT: 4 ===
+ombo[0]] + [']'] + components[combo[-1]+1:]
+        distinct_results.update(evaluate_expression(expr))
+
+# The number of distinct results
+num_distinct_results = len(distinct_results)
+print(num_distinct_results)
+```
+```output
+NameError: name 'results' is not defined
+```
+
+Reach max function call limit.
+
+=== index=46 | GT: 6 ===
+pi*i/3), e^(-pi*i/3), e^(5*pi*i/3), e^(-5*pi*i/3)
+# These are the 6th roots of unity because e^(2k*pi*i/6) = e^(k*pi*i/3) for k = 0, 1, 2, 3, 4, 5
+
+# The smallest positive integer n such that all the roots are nth roots of unity is 6
+n = 6
+print(n)
+```
+```output
+6
+```
+
+Reach max function call limit.
+
+=== index=50 | GT: 203 ===
+ext value of \(x\) that works is \(x = 12\):
+\[7(12) + 53 = 137\]
+137 is not divisible by 8.
+
+When \(x = 13\):
+\[7(13) + 53 = 144\]
+144 is divisible by 8, as \(144 = 8 \times 18\).
+
+Therefore, the smallest number of coins you could have had before finding the bag of 53 coins is \(7 \times 13 = 91\).
+
 \end{lstlisting}
 
 % Is the issue with the model or the parser?
-TODO
+The format reward failures have mixed causes.
+In some cases (e.g., index 46), the model actually arrives at the correct answer
+but does not wrap it in \verb|\boxed{}|, so the parser cannot extract it---this
+is a parser/format issue, not a reasoning issue.
+In other cases (e.g., index 9), the model generates code-interpreter-style output
+and hits ``Reach max function call limit,'' never producing a final answer at all.
+This is a model behavior issue: the base model was likely trained on data with
+an interactive code execution environment that does not exist here.
+Finally, in cases like index 50, the model's reasoning itself is wrong
+(predicting 91 instead of 203) and also lacks the \verb|\boxed{}| format.
 
 % Examples of format reward = 1, answer reward = 0
 \textbf{Format reward = 1, answer reward = 0 examples and analysis:}
 
 \begin{lstlisting}
-% Paste example outputs here
-TODO
+=== FORMAT = 1.0, ANSWER = 0.0 (162 total, showing 10) ===
+
+=== index=4 | GT: \text{Evelyn} === | predicted \boxed{\text{Carla}}
+\]
+)
+max_speed_value = average_speeds[max_speed_student]
+
+print((max_speed_student, max_speed_value))
+```
+```output
+('Carla', 1.2)
+```
+The student with the greatest average speed is Carla, with an average speed of \(1.2\) units per time unit.
+
+Therefore, the final answer is:
+
+\[
+\boxed{\text{Carla}}
+\]
+
+=== index=7 | GT: 90^\circ === | predicted \boxed{112.62}
+\]
+-36 / 91
+theta_radians = math.acos(cos_theta)
+
+# Convert the angle to degrees
+theta_degrees = math.degrees(theta_radians)
+print(theta_degrees)
+```
+```output
+112.61986489099052
+```
+The angle between the two lines is approximately \(112.62^\circ\). Therefore, the final answer is:
+
+\[
+\boxed{112.62}
+\]
 \end{lstlisting}
 
-TODO
+In these cases the model follows the expected \verb|\boxed{}| format correctly,
+but its reasoning or computation is wrong.
+For example, at index 4 the model incorrectly identifies Carla as having the
+greatest average speed when the ground truth is Evelyn.
+At index 7 the model computes $112.62^\circ$ instead of $90^\circ$.
+These are model capability issues---the format reward function works as intended,
+but the model's mathematical reasoning is flawed.
 
 % ----------------------------------------
 \subsubsection*{(b) Zero-shot baseline performance}
@@ -79,9 +166,7 @@ TODO
 \textbf{Deliverable:} 1--2 sentences with evaluation metrics.
 
 \textbf{Answer:}
-
-TODO
-
+The performance isn't great, at 61% accuracy, which is a passing score. 
 
 %% ============================================================
 \section{Supervised Finetuning for MATH (Section 4)}

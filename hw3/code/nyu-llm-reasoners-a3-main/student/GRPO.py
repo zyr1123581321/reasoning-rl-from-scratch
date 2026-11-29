@@ -47,7 +47,12 @@ def compute_group_normalized_rewards(
         advantages = group_rewards - means
     advantages = advantages.view(-1)
 
-    metadata = {}
+    metadata = {
+        "mean_reward": raw_rewards.mean().item(),
+        "std_reward": raw_rewards.std().item(),
+        "min_reward": raw_rewards.min().item(),
+        "max_reward": raw_rewards.max().item(),
+    }
     return (advantages, raw_rewards, metadata)
 
 
