@@ -1,10 +1,11 @@
 #!/bin/bash
 #SBATCH --job-name=sft-experiment
+#SBATCH --partition=gpu4_short
 #SBATCH --nodes=1
 #SBATCH --ntasks-per-node=1
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=64GB
-#SBATCH --gres=gpu:2
+#SBATCH --gres=gpu:v100:2
 #SBATCH --time=04:00:00
 #SBATCH --output=logs/sft_%j.out
 #SBATCH --error=logs/sft_%j.err
