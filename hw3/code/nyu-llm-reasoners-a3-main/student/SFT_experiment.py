@@ -188,6 +188,8 @@ def main():
     math_ds = load_dataset("hiyouga/math12k", split="test")
     if args.max_examples:
         math_ds_sample = math_ds.select(range(min(args.max_examples, len(math_ds))))
+    else: 
+        math_ds_sample = math_ds
 
     prompts_m = [prompt_template + "\n\n" + ex["problem"] for ex in math_ds]
     gts_m = [ex["answer"] for ex in math_ds]
@@ -239,6 +241,7 @@ def main():
 
     # TEST PHASE
     # Load Intellect Test Data
+
     intellect_test = load_from_disk("data/intellect_math_train_dev_test/test")
     prompts_it, gts_it = [], []
     for ex in intellect_test:
@@ -249,6 +252,8 @@ def main():
         prompts_it.append(sys_msg + "\n\n" + user_msg if sys_msg else user_msg)
         gts_it.append(ex.get("ground_truth", ""))
 
+    # Test Evaluation
+    load_policy_into_vllm_instance(model, llm)
     intellect_test_acc, intellect_test_result = evaluate(llm, prompts_it, gts_it)    
     math_acc, math_results = evaluate(llm, prompts_m, gts_m)
 
@@ -256,8 +261,8 @@ def main():
     wandb.log({"final/math accuracy": math_acc, "final/intellect_accuracy": intellect_test_acc})
 
     # Save the model weights
-    model.save_pretrained(save_directory=output_dir)
-    tokenizer.save_pretrained(save_directory=output_dir)
+    model.save_pretrained(save_directory=args.output_dir)
+    tokenizer.save_pretrained(save_directory=args.output_dir)
     wandb.finish() 
 
 if __name__ == "__main__":
