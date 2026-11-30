@@ -1,18 +1,14 @@
 #!/bin/bash
-#SBATCH --job-name=sft-N${N}-lr${LR_VAL}
+#SBATCH --job-name=sft-experiment
 #SBATCH --partition=a100_dev
 #SBATCH --nodes=1
 #SBATCH --ntasks-per-node=1
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=64GB
-#SBATCH --gres=gpu:gpu:a100:2
+#SBATCH --gres=gpu:a100:2
 #SBATCH --time=04:00:00
-#SBATCH --output=logs/sft_N${N}_lr${LR_VAL}_%j.out
+#SBATCH --output=logs/sft_%j.out
 #SBATCH --error=logs/sft_%j.err
-
-import os
-os.environ["WANDB_API_KEY"] = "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"
-os.environ["WANDB_BASE_URL"] = "https://forge.coreweave.com"
 
 # Create logs directory if it doesn't exist
 mkdir -p logs
@@ -26,6 +22,8 @@ cd /gpfs/scratch/sd6701/personal/salt/grpo/rose-rl
 
 # Set HuggingFace cache to scratch (avoid filling home directory)
 export HF_HOME=/gpfs/scratch/sd6701/.cache/huggingface
+export WANDB_API_KEY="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"
+export WANDB_BASE_URL="https://forge.coreweave.com"
 
 # Use environment variables with defaults so you can override at submit time
 # Submit like: NUM_EXAMPLES=256 LR=1e-5 sbatch run_sft.sbatch
