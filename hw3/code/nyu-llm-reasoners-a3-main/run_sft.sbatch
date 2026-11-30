@@ -20,6 +20,9 @@ module load cuda/12.6
 # Navigate to project directory
 cd /gpfs/scratch/sd6701/personal/salt/grpo/rose-rl
 
+# Make uv available on compute nodes
+export PATH="/gpfs/scratch/sd6701/bin:$PATH"
+
 # Set HuggingFace cache to scratch (avoid filling home directory)
 export HF_HOME=/gpfs/scratch/sd6701/.cache/huggingface
 export WANDB_API_KEY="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"

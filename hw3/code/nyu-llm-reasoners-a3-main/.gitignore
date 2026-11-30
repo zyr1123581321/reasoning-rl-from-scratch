@@ -162,3 +162,11 @@ cython_debug/
 .ruff_cache/
 *.zip
 .DS_Store
+
+logs/
+*.out
+checkpoints/
+wandb/
+outputs/
+*.tgz
+data-distrib/
