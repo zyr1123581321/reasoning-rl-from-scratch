@@ -23,6 +23,14 @@ cd /gpfs/scratch/sd6701/personal/salt/grpo/rose-rl/hw3/code/nyu-llm-reasoners-a3
 # Make uv available on compute nodes
 export PATH="/gpfs/scratch/sd6701/bin:$PATH"
 
+# Debug: check environment
+echo "DEBUG: pwd=$(pwd)"
+echo "DEBUG: which uv=$(which uv 2>&1)"
+echo "DEBUG: which python=$(which python 2>&1)"
+echo "DEBUG: uv version=$(uv --version 2>&1)"
+echo "DEBUG: ls student/=$(ls student/ 2>&1 | head -5)"
+echo "DEBUG: ls .venv=$(ls .venv/bin/python 2>&1)"
+
 # Set HuggingFace cache to scratch (avoid filling home directory)
 export HF_HOME=/gpfs/scratch/sd6701/.cache/huggingface
 export WANDB_API_KEY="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"
