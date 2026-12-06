@@ -18,7 +18,7 @@ module purge
 module load cuda/12.6
 
 # Navigate to project directory
-cd /gpfs/scratch/sd6701/personal/salt/grpo/rose-rl
+cd /gpfs/scratch/sd6701/personal/salt/grpo/rose-rl/hw3/code/nyu-llm-reasoners-a3-main
 
 # Make uv available on compute nodes
 export PATH="/gpfs/scratch/sd6701/bin:$PATH"
