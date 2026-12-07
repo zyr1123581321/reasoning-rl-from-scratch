@@ -1,6 +1,6 @@
 #!/bin/bash
 #SBATCH --job-name=sft-experiment
-#SBATCH --partition=a100_short
+#SBATCH --partition=radiology
 #SBATCH --nodes=1
 #SBATCH --ntasks-per-node=1
 #SBATCH --cpus-per-task=4

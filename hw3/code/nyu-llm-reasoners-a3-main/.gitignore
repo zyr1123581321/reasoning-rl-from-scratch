@@ -170,3 +170,8 @@ wandb/
 outputs/
 *.tgz
 data-distrib/
+
+# Large dataset files
+data/intellect_math_train_dev_test/train/*.arrow
+data/intellect_math_train_dev_test/dev/*.arrow
+data/intellect_math_train_dev_test/test/*.arrow

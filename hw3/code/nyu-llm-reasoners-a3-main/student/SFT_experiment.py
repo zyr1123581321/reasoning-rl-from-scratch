@@ -138,6 +138,7 @@ def load_policy_into_vllm_instance(policy: PreTrainedModel, llm: LLM):
 def main():
     import argparse
     parser = argparse.ArgumentParser()
+    parser.add_argument("--intellect-test-path", default="data/intellect_math_train_dev_test/test")
     parser.add_argument("--model", default="Qwen/Qwen2.5-Math-1.5B")
     parser.add_argument("--max-examples", type=int, default=500)
     parser.add_argument("--intellect-path", default="data/intellect_math_train_dev_test/train")
@@ -243,7 +244,7 @@ def main():
     # TEST PHASE
     # Load Intellect Test Data
 
-    intellect_test = load_from_disk("data/intellect_math_train_dev_test/test")
+    intellect_test = load_from_disk(args.intellect_test_path)
     prompts_it, gts_it = [], []
     for ex in intellect_test:
         msgs = ex.get("messages", [])
